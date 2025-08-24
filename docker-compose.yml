@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  mongo-db:
+    image: mongo:6.0.13
+    restart: always
+  # environment: (no me funciona así)
+  #   MONGO_INITDB_ROOT_USERNAME: admin # Nombre de usuario para la base de datos
+  #   MONGO_INITDB_ROOT_PASSWORD: password # Contraseña para el administrador de la base de datos
+    ports:
+      - 27017:27017
+    volumes:
+      - ./mongo:/data/db
